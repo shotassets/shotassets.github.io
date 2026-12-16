@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHOT device</title>
+<script>
+// Short link for SHOT device QR codes: https://<name>.github.io/?LAP-0001
+// forwards to the SHOT Device Register page for that device.
+(function () {
+  var app = 'https://script.google.com/macros/s/AKfycbxNDzjH13yuoi50NlCiBDZ5HCTlC9q9gdiIW-QgVhD2NKSzUsMtTcOZZeXJ_LzaW91_/exec';
+  var id = decodeURIComponent(location.search.replace(/^\?(d=)?/, '')).trim().toUpperCase();
+  var to = /^[A-Z]{2,4}-\d{1,6}$/.test(id) ? app + '?device=' + encodeURIComponent(id) : app;
+  location.replace(to);
+  window.__to = to;
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;color:#111;background:#fff;text-align:center;padding:20px}
+b{display:block;font:900 40px/1 system-ui,sans-serif;color:#00157d;letter-spacing:-.02em;margin-bottom:10px}
+a{color:#00157d;font-weight:600}
+</style>
+</head>
+<body>
+<div><b>SHOT</b>Opening the device…<br><a id="go" href="#">Tap here if it doesn't open</a></div>
+<script>document.getElementById('go').href = window.__to;</script>
+</body>
+</html>
